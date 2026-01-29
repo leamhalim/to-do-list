@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List Premium</title>
+    <!-- CSS Utama -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome untuk Icon Keren -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- WADAH UTAMA: Pembungkus seluruh aplikasi -->
+    <div class="wadah-aplikasi">
+
+        <!-- BAGIAN KEPALA: Judul & Logo -->
+        <header class="kepala-aplikasi">
+            <div class="kotak-logo">
+                <i class="fa-solid fa-clipboard-list"></i>
+            </div>
+            <div class="teks-judul">
+                <h1>To-Do List</h1>
+                <p>Kelola tugas Anda dengan mudah</p>
+            </div>
+        </header>
+
+        <!-- BAGIAN STATISTIK: Kartu info jumlah tugas -->
+        <div class="baris-statistik">
+            <!-- Kartu 1: Total -->
+            <div class="kartu kartu-statistik">
+                <div class="latar-ikon ikon-biru">
+                    <i class="fa-solid fa-list-ul"></i>
+                </div>
+                <div class="info-statistik">
+                    <h2 id="total-tugas">0</h2>
+                    <p>Total Tugas</p>
+                </div>
+            </div>
+
+            <!-- Kartu 2: Selesai -->
+            <div class="kartu kartu-statistik">
+                <div class="latar-ikon ikon-hijau">
+                    <i class="fa-regular fa-circle-check"></i>
+                </div>
+                <div class="info-statistik">
+                    <h2 id="total-selesai">0</h2>
+                    <p>Selesai</p>
+                </div>
+            </div>
+
+            <!-- Kartu 3: Aktif -->
+            <div class="kartu kartu-statistik">
+                <div class="latar-ikon ikon-oranye">
+                    <i class="fa-regular fa-circle"></i>
+                </div>
+                <div class="info-statistik">
+                    <h2 id="total-aktif">0</h2>
+                    <p>Aktif</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- BAGIAN INPUT: Tempat isi tugas baru -->
+        <div class="kartu bagian-input">
+            <input type="text" id="input-tugas" placeholder="Tambahkan tugas baru...">
+
+            <div class="aksi-input">
+                <!-- Pilihan Prioritas -->
+                <select id="input-prioritas">
+                    <option value="Sedang">Sedang</option>
+                    <option value="Rendah">Rendah</option>
+                    <option value="Tinggi">Tinggi</option>
+                </select>
+
+                <!-- Tombol Tambah -->
+                <button onclick="tambahTugas()" id="tombol-tambah">
+                    <i class="fa-solid fa-plus"></i> Tambah
+                </button>
+            </div>
+        </div>
+
+        <!-- BAGIAN DAFTAR: List tugas dan filter -->
+        <div class="kartu bagian-daftar">
+
+            <!-- Tombol Tab Filter -->
+            <div class="baris-tab">
+                <button class="tombol-tab aktif" onclick="filterTugas('aktif')">Aktif (<span
+                        id="count-aktif">0</span>)</button>
+                <button class="tombol-tab" onclick="filterTugas('selesai')">Selesai (<span
+                        id="count-selesai">0</span>)</button>
+                <button class="tombol-tab" onclick="filterTugas('arsip')">Arsip</button>
+            </div>
+
+            <!-- Tempat Tugas Muncul -->
+            <div id="daftar-tugas" class="daftar-tugas">
+                <!-- Data akan masuk di sini via JS -->
+            </div>
+
+            <!-- Pesan jika kosong -->
+            <div id="pesan-kosong" class="pesan-kosong">
+                <p>Belum ada tugas. Tambahkan tugas baru di atas.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+
+</html>
